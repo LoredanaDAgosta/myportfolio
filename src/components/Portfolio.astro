@@ -16,8 +16,8 @@ const text = it ? {
   explore: 'Esplora i progetti', featured: 'Progetti in evidenza',
   supportIntro: 'Dalla logistica ai punti vendita, ho affiancato le persone quando un problema tecnico rallentava il lavoro.',
   supportItems: [
-    ['Logistica e magazzino', 'Ho gestito problemi con software, postazioni e ordini. Insieme a due colleghi ho riprogettato la disposizione dei cassetti dei magazzini verticali in base alle esigenze della produzione.'],
-    ['Negozi e agenti', 'Ho risolto problemi con POS, computer e terminali nei negozi e assistito da remoto gli agenti nell’inserimento degli ordini.'],
+    ['Logistica e magazzino', 'Ho gestito problemi con software, postazioni e ordini. Insieme ai colleghi dell’IT ho riprogettato e ridisegnato la disposizione dei cassetti dei magazzini verticali (MODULA) in base alle esigenze della produzione, durante la migrazione a un nuovo gestionale.'],
+    ['Negozi e agenti', 'Ho risolto problemi con POS, computer e terminali nei negozi e assistito gli agenti sia in sede sia da remoto. Analizzavo le segnalazioni e trovavo soluzioni rapide ed efficaci per evitare interruzioni nel lavoro.'],
     ['Accessi e postazioni', 'Ho configurato accessi e workstation, documentato i dispositivi assegnati e gestito il ritiro, la riassegnazione e lo smaltimento dei PC.'],
   ],
   archive: 'Tutti i progetti', filter: 'Filtra per competenza', all: 'Tutte le competenze',
@@ -35,8 +35,8 @@ const text = it ? {
   explore: 'Explore projects', featured: 'Featured projects',
   supportIntro: 'From logistics to retail, I helped people keep working when technical problems interrupted their day.',
   supportItems: [
-    ['Logistics and warehousing', 'I handled software, workstation and order issues. Together with two colleagues, I redesigned the drawer layouts of vertical storage systems around production needs.'],
-    ['Stores and sales agents', 'I resolved POS, computer and terminal issues in stores and remotely helped sales agents enter orders.'],
+    ['Logistics and warehousing', 'I handled software, workstation and order issues. During the migration to a new management system, I worked with the IT team to redesign the drawer layouts of MODULA vertical storage systems around production needs.'],
+    ['Stores and sales agents', 'I resolved POS, computer and terminal issues in stores and supported sales agents both on site and remotely. I investigated reported issues and found quick, effective solutions to keep work moving.'],
     ['Access and workstations', 'I set up accounts and workstations, documented assigned equipment and handled PC returns, reassignments and disposal.'],
   ],
   archive: 'All projects', filter: 'Filter by skill', all: 'All skills',
@@ -50,7 +50,10 @@ const text = it ? {
 };
 
 const tags = [...new Set(projects.flatMap(project => project.tags))].sort();
-const alternate = it ? '/en/' : '/';
+const languages = [
+  { code: 'it', href: '/', label: 'Italiano' },
+  { code: 'en', href: '/en/', label: 'English' },
+] as const;
 ---
 <!doctype html>
 <html lang={language}>
@@ -68,19 +71,25 @@ const alternate = it ? '/en/' : '/';
   <body>
     <a class="skip" href="#main">{text.skip}</a>
     <header class="site-header frame">
-      <a class="brand" href={it ? '/' : '/en/'}>{identity.name}</a>
+      <a class="brand" href={it ? '/' : '/en/'}>Portfolio</a>
       <nav aria-label={text.nav}>
         <a href="#projects">{text.projects}</a>
         <a href="#support">{text.support}</a>
         <a href="#contact">{text.contact}</a>
-        <a class="language" href={alternate} lang={it ? 'en' : 'it'} hreflang={it ? 'en' : 'it'} aria-label={it ? 'Read in English' : 'Leggi in italiano'}>{it ? 'EN' : 'IT'}</a>
+        <div class="languages" role="group" aria-label={it ? 'Lingua' : 'Language'}>
+          {languages.map(({ code, href, label }) => (
+            <a href={href} lang={code} hreflang={code} aria-label={label} aria-current={language === code ? 'page' : undefined}>
+              {code.toUpperCase()}
+            </a>
+          ))}
+        </div>
       </nav>
     </header>
 
     <main id="main">
       <section class="frame hero">
         <div>
-          <h1>{firstName}{lastNames.length > 0 && <><br />{lastNames.join(' ')}</>}<span>.</span></h1>
+          <h1>{firstName}{lastNames.length > 0 && <><br />{lastNames.join(' ')}</>}</h1>
           <p class="role">{text.heading}</p>
           <p class="intro">{text.intro}</p>
           <a class="button" href="#projects">{text.explore} <span aria-hidden="true">↘</span></a>
