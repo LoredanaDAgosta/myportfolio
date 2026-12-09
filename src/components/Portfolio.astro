@@ -1,0 +1,199 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/dm-sans';
+import '../styles/site.css';
+import { projects, type Language } from '../content/portfolio';
+import { identity } from '../content/contact';
+
+const { language } = Astro.props as { language: Language };
+const it = language === 'it';
+const [firstName, ...lastNames] = identity.name.trim().split(/\s+/);
+const pageTitle = `${identity.name} | IT Support & Frontend`;
+const text = it ? {
+  skip: 'Vai al contenuto', nav: 'Navigazione principale', projects: 'Progetti', support: 'Supporto IT',
+  contact: 'Contatti', heading: 'Sviluppo frontend e supporto IT',
+  intro: 'Rendo più semplici gli strumenti che le persone usano ogni giorno. Sviluppo applicazioni web e mobile e aiuto chi le usa a risolvere i problemi sul campo.',
+  explore: 'Esplora i progetti', featured: 'Progetti in evidenza',
+  supportIntro: 'Dalla logistica ai punti vendita, ho affiancato le persone quando un problema tecnico rallentava il lavoro.',
+  supportItems: [
+    ['Logistica e magazzino', 'Ho gestito problemi con software, postazioni e ordini. Insieme a due colleghi ho riprogettato la disposizione dei cassetti dei magazzini verticali in base alle esigenze della produzione.'],
+    ['Negozi e agenti', 'Ho risolto problemi con POS, computer e terminali nei negozi e assistito da remoto gli agenti nell’inserimento degli ordini.'],
+    ['Accessi e postazioni', 'Ho configurato accessi e workstation, documentato i dispositivi assegnati e gestito il ritiro, la riassegnazione e lo smaltimento dei PC.'],
+  ],
+  archive: 'Tutti i progetti', filter: 'Filtra per competenza', all: 'Tutte le competenze',
+  count: 'Progetti visibili', details: 'Leggi il caso', work: 'Il mio contributo', outcome: 'Risultato',
+  skills: 'Competenze', skillGroups: [
+    ['Sviluppo', 'Angular, TypeScript, JavaScript, HTML, SCSS, Ionic, PrimeNG, Angular Material, Nebular, Bootstrap'],
+    ['Strumenti e pubblicazione', 'Git, GitLab, Docker, Astro, Vercel, DNS, Resend, Android Studio, Xcode'],
+    ['Supporto e qualità', 'Windows, Linux, macOS, Microsoft 365, Power Automate, AnyDesk, TeamViewer, ticketing, debugging, test manuali e documentazione'],
+  ],
+  invite: 'Mettiamoci in contatto', description: `Portfolio di ${identity.name}, IT Support Specialist e Frontend Developer. Progetti web, mobile e assistenza IT.`,
+} : {
+  skip: 'Skip to content', nav: 'Main navigation', projects: 'Projects', support: 'IT support',
+  contact: 'Contact', heading: 'Frontend development and IT support',
+  intro: 'I make everyday tools easier to use. I build web and mobile applications and help the people who use them solve problems on the ground.',
+  explore: 'Explore projects', featured: 'Featured projects',
+  supportIntro: 'From logistics to retail, I helped people keep working when technical problems interrupted their day.',
+  supportItems: [
+    ['Logistics and warehousing', 'I handled software, workstation and order issues. Together with two colleagues, I redesigned the drawer layouts of vertical storage systems around production needs.'],
+    ['Stores and sales agents', 'I resolved POS, computer and terminal issues in stores and remotely helped sales agents enter orders.'],
+    ['Access and workstations', 'I set up accounts and workstations, documented assigned equipment and handled PC returns, reassignments and disposal.'],
+  ],
+  archive: 'All projects', filter: 'Filter by skill', all: 'All skills',
+  count: 'Projects shown', details: 'Read the case study', work: 'My contribution', outcome: 'Outcome',
+  skills: 'Skills', skillGroups: [
+    ['Development', 'Angular, TypeScript, JavaScript, HTML, SCSS, Ionic, PrimeNG, Angular Material, Nebular, Bootstrap'],
+    ['Tooling and deployment', 'Git, GitLab, Docker, Astro, Vercel, DNS, Resend, Android Studio, Xcode'],
+    ['Support and quality', 'Windows, Linux, macOS, Microsoft 365, Power Automate, AnyDesk, TeamViewer, ticketing, debugging, manual testing and documentation'],
+  ],
+  invite: 'Let’s get in touch', description: `Portfolio of ${identity.name}, IT Support Specialist and Frontend Developer. Web and mobile projects and IT support.`,
+};
+
+const tags = [...new Set(projects.flatMap(project => project.tags))].sort();
+const alternate = it ? '/en/' : '/';
+---
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={text.description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={text.description} />
+    <meta property="og:type" content="website" />
+    <link rel="alternate" hreflang="it" href="/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{text.skip}</a>
+    <header class="site-header frame">
+      <a class="brand" href={it ? '/' : '/en/'}>{identity.name}</a>
+      <nav aria-label={text.nav}>
+        <a href="#projects">{text.projects}</a>
+        <a href="#support">{text.support}</a>
+        <a href="#contact">{text.contact}</a>
+        <a class="language" href={alternate} lang={it ? 'en' : 'it'} hreflang={it ? 'en' : 'it'} aria-label={it ? 'Read in English' : 'Leggi in italiano'}>{it ? 'EN' : 'IT'}</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="frame hero">
+        <div>
+          <h1>{firstName}{lastNames.length > 0 && <><br />{lastNames.join(' ')}</>}<span>.</span></h1>
+          <p class="role">{text.heading}</p>
+          <p class="intro">{text.intro}</p>
+          <a class="button" href="#projects">{text.explore} <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="art-ring"></div><div class="art-window"><i></i><i></i><i></i><b>&lt;/&gt;</b></div>
+          <div class="art-flower">✳</div><div class="art-spark">✦</div>
+        </div>
+      </section>
+
+      <section class="frame section" id="projects">
+        <h2>{text.featured}</h2>
+        <div class="featured">
+          {projects.slice(0, 3).map(project => (
+            <a class:list={['feature', project.color]} href={'#' + project.id} data-case-link={project.id}>
+              <span class="symbol" aria-hidden="true">{project.symbol}</span>
+              <span class="feature-title">{project[language].title} <span aria-hidden="true">↗</span></span>
+              <span>{project[language].intro}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="support section" id="support">
+        <div class="frame">
+          <h2>{text.support}</h2>
+          <p class="lead">{text.supportIntro}</p>
+          <div class="support-grid">
+            {text.supportItems.map(([title, body]) => (
+              <article><h3>{title}</h3><p>{body}</p></article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="frame section" id="archive">
+        <h2>{text.archive}</h2>
+        <div id="filter-controls" class="filter" hidden>
+          <label for="skill-filter">{text.filter}</label>
+          <select id="skill-filter">
+            <option value="">{text.all}</option>
+            {tags.map(tag => <option value={tag}>{tag}</option>)}
+          </select>
+          <p role="status">{text.count}: <span id="project-count">{projects.length}</span></p>
+        </div>
+        <div class="archive">
+          {projects.map(project => (
+            <details id={project.id} data-tags={JSON.stringify(project.tags)}>
+              <summary>{project[language].title}</summary>
+              <div class="case-content">
+                <p>{project[language].intro}</p>
+                <h3>{text.work}</h3><p>{project[language].work}</p>
+                <h3>{text.outcome}</h3><p>{project[language].outcome}</p>
+                <ul class="tags">{project.tags.map(tag => <li>{tag}</li>)}</ul>
+                {project.links && <ul class="links">{project.links.map(link => <li><a href={link.url}>{link.label} ↗</a></li>)}</ul>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="frame section skills">
+        <h2>{text.skills}</h2>
+        <div class="support-grid">
+          {text.skillGroups.map(([title, body]) => <article><h3>{title}</h3><p>{body}</p></article>)}
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact"><div class="frame">
+      <h2>{text.invite}</h2>
+      <ul class="links">
+        <li><a href={`mailto:${identity.email}`}>Email ↗</a></li>
+        {identity.linkedin && <li><a href={identity.linkedin}>LinkedIn ↗</a></li>}
+        {identity.github && <li><a href={identity.github}>GitHub ↗</a></li>}
+      </ul>
+      <p>{identity.name}</p>
+    </div></footer>
+    <script>
+      const controls = document.querySelector<HTMLElement>('#filter-controls')!;
+      const filter = document.querySelector<HTMLSelectElement>('#skill-filter')!;
+      const count = document.querySelector<HTMLElement>('#project-count')!;
+      const cases = [...document.querySelectorAll<HTMLDetailsElement>('details[data-tags]')];
+
+      function updateFilter() {
+        for (const project of cases) {
+          const tags: string[] = JSON.parse(project.dataset.tags!);
+          project.hidden = Boolean(filter.value) && !tags.includes(filter.value);
+        }
+        count.textContent = String(cases.filter(project => !project.hidden).length);
+      }
+
+      function openLinkedCase() {
+        const project = cases.find(item => '#' + item.id === location.hash);
+        if (!project) return;
+        if (project.hidden) {
+          filter.value = '';
+          updateFilter();
+        }
+        project.open = true;
+        project.scrollIntoView();
+      }
+
+      controls.hidden = false;
+      filter.addEventListener('change', updateFilter);
+      window.addEventListener('hashchange', openLinkedCase);
+      document.querySelectorAll<HTMLAnchorElement>('[data-case-link]').forEach(link => {
+        link.addEventListener('click', () => {
+          if (location.hash === link.hash) openLinkedCase();
+        });
+      });
+      updateFilter();
+      openLinkedCase();
+    </script>
+  </body>
+</html>

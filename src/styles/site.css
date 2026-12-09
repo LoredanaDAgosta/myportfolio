@@ -1,0 +1,85 @@
+:root {
+  font-family: 'DM Sans Variable', sans-serif;
+  color: #221732;
+  background: #fff9ed;
+  --ink: #221732;
+  --paper: #fff9ed;
+  --purple: #482078;
+  --lime: #def77c;
+  --pink: #f9b9d1;
+  --blue: #d3ddff;
+  --peach: #ffd5af;
+  --line: #c9bac9;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; line-height: 1.55; }
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid #6c36b4; outline-offset: 4px; }
+.frame { max-width: 76rem; width: calc(100% - clamp(2rem, 8vw, 8rem)); margin-inline: auto; }
+.skip { position: fixed; z-index: 3; left: 1rem; top: 1rem; padding: .75rem; background: white; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.site-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.brand { font-family: 'Bricolage Grotesque Variable', sans-serif; font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: .15rem clamp(.35rem, 2vw, 1.3rem); }
+nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: .35rem; font-weight: 700; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.language { border: 1px solid var(--ink); border-radius: 2rem; min-width: 44px; justify-content: center; }
+h1, h2, h3, .feature-title, summary { font-family: 'Bricolage Grotesque Variable', sans-serif; line-height: 1.08; }
+h1 { margin: 0; line-height: .87; letter-spacing: -.075em; font-weight: 800; font-size: clamp(3.35rem, 10.4vw, 8.8rem); }
+h1 span { color: #7540ac; }
+h2 { font-size: clamp(2.1rem, 5.2vw, 4.4rem); letter-spacing: -.055em; margin: 0 0 1.4rem; }
+h3 { font-size: 1.23rem; margin: 0; }
+.hero { display: grid; grid-template-columns: 1.18fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(3rem, 8vw, 7rem); }
+.role { margin: 1.5rem 0 .4rem; color: var(--purple); font-weight: 800; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.intro, .lead { max-width: 56ch; margin: .5rem 0 1.3rem; font-size: clamp(1rem, 1.8vw, 1.2rem); }
+.button { background: var(--ink); color: var(--paper); display: inline-flex; gap: 1rem; align-items: center; padding: .75rem 1.2rem; border-radius: 2rem; text-decoration: none; font-weight: 800; }
+.button:hover { background: var(--purple); }
+.art { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.1; background: #e5d5fc; border: 1px solid var(--ink); border-radius: 2rem 2rem 6rem 2rem; }
+.art-ring { position: absolute; width: 73%; aspect-ratio: 1; border-radius: 50%; left: 16%; top: 9%; border: .5rem double var(--purple); transform: scaleX(.85) rotate(-32deg); }
+.art-window { position: absolute; background: var(--lime); border: 2px solid var(--ink); box-shadow: .48rem .55rem 0 var(--ink); width: 62%; height: 57%; left: 17%; top: 22%; border-radius: 1rem; transform: rotate(-12deg); padding: 5%; line-height: 1; }
+.art-window i { display: inline-block; width: .43rem; height: .43rem; border-radius: 50%; background: var(--ink); margin-right: .25rem; }
+.art-window b { display: grid; place-items: center; height: 82%; font: 800 clamp(2.4rem, 7vw, 6rem)/1 'Bricolage Grotesque Variable', sans-serif; }
+.art-flower { position: absolute; display: grid; place-items: center; background: var(--pink); border-radius: 50%; border: 2px solid var(--ink); width: 28%; aspect-ratio: 1; left: 67%; bottom: 8%; font-size: clamp(2rem, 6vw, 5rem); line-height: 1; transform: rotate(12deg); }
+.art-spark { position: absolute; top: 4%; right: 12%; font-size: clamp(1.5rem, 4vw, 3.5rem); color: var(--purple); }
+.section { padding-block: clamp(2.7rem, 5.5vw, 5.5rem); }
+.featured, .support-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.feature { border: 1px solid var(--ink); border-radius: 1.2rem; padding: clamp(1rem, 2.8vw, 2rem); display: grid; align-content: start; gap: .6rem; text-decoration: none; }
+.feature:hover .feature-title { text-decoration: underline; }
+.feature.lime { background: var(--lime); }
+.feature.pink { background: var(--pink); }
+.feature.blue { background: var(--blue); }
+.symbol { display: block; font-size: 2.7rem; line-height: 1; margin-bottom: .65rem; }
+.feature-title { display: flex; justify-content: space-between; gap: .5rem; font-size: clamp(1.2rem, 2.4vw, 1.8rem); font-weight: 800; }
+.support { background: #ecdfff; border-block: 1px solid var(--line); }
+.support-grid article { border-top: 1px solid var(--ink); padding-top: 1.15rem; }
+.support-grid p { margin: .55rem 0 0; }
+.filter { display: flex; align-items: center; gap: .7rem 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.filter label { font-weight: 800; }
+.filter select { font: inherit; color: inherit; background: white; border: 1px solid var(--ink); border-radius: .55rem; min-height: 44px; padding: .35rem .7rem; max-width: 100%; }
+.filter p { margin: 0; }
+.archive details { border-top: 1px solid var(--line); }
+.archive details:last-child { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 800; font-size: clamp(1.27rem, 2.8vw, 2rem); padding: 1rem .35rem; }
+summary:hover { color: var(--purple); }
+.case-content { max-width: 75ch; padding: 0 .5rem 1.2rem; }
+.case-content p { margin: .55rem 0 1rem; }
+.tags, .links { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; padding: 0; }
+.tags li, .links a { border: 1px solid currentColor; border-radius: 2rem; padding: .25rem .7rem; font-weight: 700; }
+.links a { display: inline-flex; min-height: 44px; align-items: center; }
+.skills { padding-top: 0; }
+footer { background: var(--ink); color: var(--paper); padding-block: clamp(2.6rem, 5vw, 4rem); }
+footer :focus-visible { outline-color: var(--lime); }
+footer p { margin-top: 2rem; }
+@media (max-width: 48rem) {
+  .hero { grid-template-columns: 1fr; }
+  .art { width: min(100%, 30rem); aspect-ratio: 1.5; }
+  .art-ring { width: 57%; left: 23%; top: -4%; }
+  .art-flower { width: 22%; }
+  .featured, .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 35rem) {
+  .featured, .support-grid { grid-template-columns: 1fr; }
+}
