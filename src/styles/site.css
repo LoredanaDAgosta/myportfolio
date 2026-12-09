@@ -43,8 +43,10 @@ h3 { font-size: 1.23rem; margin: 0; }
 .art-window { position: absolute; background: var(--lime); border: 2px solid var(--ink); box-shadow: .48rem .55rem 0 var(--ink); width: 62%; height: 57%; left: 17%; top: 22%; border-radius: 1rem; transform: rotate(-12deg); padding: 5%; line-height: 1; }
 .art-window i { display: inline-block; width: .43rem; height: .43rem; border-radius: 50%; background: var(--ink); margin-right: .25rem; }
 .art-window b { display: grid; place-items: center; height: 82%; font: 800 clamp(2.4rem, 7vw, 6rem)/1 'Bricolage Grotesque Variable', sans-serif; }
-.art-flower { position: absolute; display: grid; place-items: center; background: var(--pink); border-radius: 50%; border: 2px solid var(--ink); width: 28%; aspect-ratio: 1; left: 67%; bottom: 8%; font-size: clamp(2rem, 6vw, 5rem); line-height: 1; transform: rotate(12deg); }
-.art-spark { position: absolute; top: 4%; right: 12%; font-size: clamp(1.5rem, 4vw, 3.5rem); color: var(--purple); }
+.art-flower { position: absolute; display: grid; place-items: center; background: var(--pink); border-radius: 50%; border: 2px solid var(--ink); width: 28%; aspect-ratio: 1; left: 67%; bottom: 8%; transform: rotate(12deg); }
+.art-spark { position: absolute; top: 8%; right: 12%; width: 10%; aspect-ratio: 1; background: var(--purple); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.flower-shape, .symbol-flower { background: currentColor; clip-path: polygon(42% 0, 58% 0, 58% 30%, 80% 8%, 92% 20%, 70% 42%, 100% 42%, 100% 58%, 70% 58%, 92% 80%, 80% 92%, 58% 70%, 58% 100%, 42% 100%, 42% 70%, 20% 92%, 8% 80%, 30% 58%, 0 58%, 0 42%, 30% 42%, 8% 20%, 20% 8%, 42% 30%); }
+.flower-shape { width: 55%; aspect-ratio: 1; }
 .section { padding-block: clamp(2.7rem, 5.5vw, 5.5rem); }
 .featured, .support-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .feature { border: 1px solid var(--ink); border-radius: 1.2rem; padding: clamp(1rem, 2.8vw, 2rem); display: grid; align-content: start; gap: .6rem; text-decoration: none; }
@@ -52,7 +54,12 @@ h3 { font-size: 1.23rem; margin: 0; }
 .feature.lime { background: var(--lime); }
 .feature.pink { background: var(--pink); }
 .feature.blue { background: var(--blue); }
-.symbol { display: block; font-size: 2.7rem; line-height: 1; margin-bottom: .65rem; }
+.symbol { display: block; width: 2.55rem; aspect-ratio: 1; margin-bottom: .65rem; }
+.symbol-grid { border: 2px solid currentColor; border-radius: .2rem; background: linear-gradient(currentColor 2px, transparent 2px) center / 100% 33.333% repeat, linear-gradient(90deg, currentColor 2px, transparent 2px) center / 33.333% 100% repeat; }
+.symbol-bolt { background: currentColor; clip-path: polygon(57% 0, 12% 55%, 44% 55%, 33% 100%, 88% 40%, 54% 40%, 69% 0); }
+.arrow { position: relative; display: inline-block; flex: none; width: .75em; height: .75em; margin: .15em; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+.arrow::after { position: absolute; content: ''; top: 50%; left: -20%; width: 145%; height: 2px; background: currentColor; transform: translateY(-50%) rotate(-45deg); }
+.arrow-down { transform: rotate(90deg); }
 .feature-title { display: flex; justify-content: space-between; gap: .5rem; font-size: clamp(1.2rem, 2.4vw, 1.8rem); font-weight: 800; }
 .support { background: #ecdfff; border-block: 1px solid var(--line); }
 .support-grid article { border-top: 1px solid var(--ink); padding-top: 1.15rem; }
@@ -69,7 +76,7 @@ summary:hover { color: var(--purple); }
 .case-content p { margin: .55rem 0 1rem; }
 .tags, .links { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; padding: 0; }
 .tags li, .links a { border: 1px solid currentColor; border-radius: 2rem; padding: .25rem .7rem; font-weight: 700; }
-.links a { display: inline-flex; min-height: 44px; align-items: center; }
+.links a { display: inline-flex; min-height: 44px; align-items: center; gap: .25em; }
 .skills { padding-top: 0; }
 footer { background: var(--ink); color: var(--paper); padding-block: clamp(2.6rem, 5vw, 4rem); }
 footer :focus-visible { outline-color: var(--lime); }

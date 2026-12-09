@@ -92,11 +92,11 @@ const languages = [
           <h1>{firstName}{lastNames.length > 0 && <><br />{lastNames.join(' ')}</>}</h1>
           <p class="role">{text.heading}</p>
           <p class="intro">{text.intro}</p>
-          <a class="button" href="#projects">{text.explore} <span aria-hidden="true">↘</span></a>
+          <a class="button" href="#projects">{text.explore} <span class="arrow arrow-down" aria-hidden="true"></span></a>
         </div>
         <div class="art" aria-hidden="true">
           <div class="art-ring"></div><div class="art-window"><i></i><i></i><i></i><b>&lt;/&gt;</b></div>
-          <div class="art-flower">✳</div><div class="art-spark">✦</div>
+          <div class="art-flower"><span class="flower-shape"></span></div><div class="art-spark"></div>
         </div>
       </section>
 
@@ -105,8 +105,8 @@ const languages = [
         <div class="featured">
           {projects.slice(0, 3).map(project => (
             <a class:list={['feature', project.color]} href={'#' + project.id} data-case-link={project.id}>
-              <span class="symbol" aria-hidden="true">{project.symbol}</span>
-              <span class="feature-title">{project[language].title} <span aria-hidden="true">↗</span></span>
+              {project.icon && <span class:list={['symbol', `symbol-${project.icon}`]} aria-hidden="true"></span>}
+              <span class="feature-title">{project[language].title} <span class="arrow" aria-hidden="true"></span></span>
               <span>{project[language].intro}</span>
             </a>
           ))}
@@ -144,7 +144,7 @@ const languages = [
                 <h3>{text.work}</h3><p>{project[language].work}</p>
                 <h3>{text.outcome}</h3><p>{project[language].outcome}</p>
                 <ul class="tags">{project.tags.map(tag => <li>{tag}</li>)}</ul>
-                {project.links && <ul class="links">{project.links.map(link => <li><a href={link.url}>{link.label} ↗</a></li>)}</ul>}
+                {project.links && <ul class="links">{project.links.map(link => <li><a href={link.url}>{link.label} <span class="arrow" aria-hidden="true"></span></a></li>)}</ul>}
               </div>
             </details>
           ))}
@@ -162,9 +162,9 @@ const languages = [
     <footer id="contact"><div class="frame">
       <h2>{text.invite}</h2>
       <ul class="links">
-        <li><a href={`mailto:${identity.email}`}>Email ↗</a></li>
-        {identity.linkedin && <li><a href={identity.linkedin}>LinkedIn ↗</a></li>}
-        {identity.github && <li><a href={identity.github}>GitHub ↗</a></li>}
+        <li><a href={`mailto:${identity.email}`}>Email <span class="arrow" aria-hidden="true"></span></a></li>
+        {identity.linkedin && <li><a href={identity.linkedin}>LinkedIn <span class="arrow" aria-hidden="true"></span></a></li>}
+        {identity.github && <li><a href={identity.github}>GitHub <span class="arrow" aria-hidden="true"></span></a></li>}
       </ul>
       <p>{identity.name}</p>
     </div></footer>
