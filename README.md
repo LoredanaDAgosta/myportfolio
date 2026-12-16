@@ -19,31 +19,4 @@ Il sito usa **Astro 5, TypeScript e CSS**. Astro genera pagine statiche per l’
 | [src/styles/site.css](src/styles/site.css) | Stili, layout e icone |
 | [src/content/contact.ts](src/content/contact.ts) | Lettura del nome e dei contatti dalla configurazione |
 
-## Avvio in locale
-
-Servono **Node.js 24** e **npm**. Dopo aver scaricato il repository, apri un terminale nella sua cartella ed esegui:
-
-```sh
-npm ci
-npm run dev
-```
-
-Apri [localhost:4321](http://localhost:4321). Cambia lingua dal menu e prova a filtrare le schede per **Astro** per trovare MonFarm e il portfolio stesso.
-
-Per controllare la versione generata per la pubblicazione, esegui `npm run build` e poi `npm run preview`.
-
-## Configurazione e deploy
-
-Puoi avviare il sito con i dati di esempio. Per personalizzarlo, aggiungi le variabili al file locale `.env` oppure in **Settings → Environment Variables** su Vercel.
-
-| Variabile | Valore |
-| --- | --- |
-| `PORTFOLIO_NAME` | Nome da mostrare |
-| `PORTFOLIO_EMAIL` | Email di contatto |
-| `PORTFOLIO_LINKEDIN` | URL del profilo LinkedIn |
-| `PORTFOLIO_GITHUB` | URL del profilo GitHub, usato anche per il link alla repository del portfolio |
-| `PORTFOLIO_MONFARM_CODE` | URL del repository di MonFarm |
-
-I valori configurati possono apparire nelle pagine generate. Dopo averli aggiornati su Vercel, avvia un nuovo deploy per applicarli.
-
 Il progetto è pubblicato su **Vercel** con `main` come ramo di produzione. Le pull request generano un’anteprima per rivedere le modifiche prima del merge. Web Analytics è configurato per la produzione.
