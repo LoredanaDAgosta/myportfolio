@@ -89,5 +89,7 @@ footer p { margin-top: 2rem; }
   .featured, .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 35rem) {
+  .site-header { flex-direction: column; }
+  .site-header nav { justify-content: center; }
   .featured, .support-grid { grid-template-columns: 1fr; }
 }
