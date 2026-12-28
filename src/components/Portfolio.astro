@@ -8,7 +8,7 @@ import { identity } from '../content/contact';
 const { language } = Astro.props as { language: Language };
 const it = language === 'it';
 const [firstName, ...lastNames] = identity.name.trim().split(/\s+/);
-const pageTitle = 'Portfolio - LD';
+const pageTitle = identity.name.replaceAll('’', "'");
 const text = it ? {
   skip: 'Vai al contenuto', nav: 'Navigazione principale', projects: 'Progetti', support: 'Supporto IT',
   contact: 'Contatti', heading: 'Sviluppo frontend e supporto IT',
@@ -66,6 +66,13 @@ const languages = [
     <meta name="apple-mobile-web-app-title" content={pageTitle} />
     <meta name="description" content={text.description} />
     <meta property="og:title" content={pageTitle} />
+    <meta property="og:site_name" content={pageTitle} />
+    {it && <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: pageTitle,
+      url: Astro.site?.href,
+    }).replaceAll('<', '\\u003c')} />}
     <meta property="og:description" content={text.description} />
     <meta property="og:type" content="website" />
     <link rel="canonical" href={new URL(it ? '/' : '/en/', Astro.site)} />
@@ -76,7 +83,9 @@ const languages = [
   <body>
     <a class="skip" href="#main">{text.skip}</a>
     <header class="site-header frame">
-      <a class="brand" href={it ? '/' : '/en/'} aria-label={identity.name}>LD<span>.</span></a>
+      <a class="brand" href={it ? '/' : '/en/'}>
+        <img src="/logo-ld.svg" alt={pageTitle} width="50" height="36" />
+      </a>
       <nav aria-label={text.nav}>
         <a href="#projects">{text.projects}</a>
         <a href="#support">{text.support}</a>

@@ -1,7 +1,7 @@
 const github = import.meta.env.PORTFOLIO_GITHUB || '';
 
 export const identity = {
-  name: import.meta.env.PORTFOLIO_NAME || 'Alex Example',
+  name: import.meta.env.PORTFOLIO_NAME || "Loredana D'Agosta",
   email: import.meta.env.PORTFOLIO_EMAIL || 'alex@example.com',
   linkedin: import.meta.env.PORTFOLIO_LINKEDIN || '',
   github,
