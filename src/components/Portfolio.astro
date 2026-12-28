@@ -68,8 +68,10 @@ const languages = [
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={text.description} />
     <meta property="og:type" content="website" />
-    <link rel="alternate" hreflang="it" href="/" />
-    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="canonical" href={new URL(it ? '/' : '/en/', Astro.site)} />
+    {languages.map(({ code, href }) => (
+      <link rel="alternate" hreflang={code} href={new URL(href, Astro.site)} />
+    ))}
   </head>
   <body>
     <a class="skip" href="#main">{text.skip}</a>
