@@ -6,8 +6,6 @@ type Translation = { title: string; intro: string; work: string; outcome: string
 export const projects: {
   id: string;
   tags: string[];
-  color: string;
-  icon?: 'grid' | 'bolt' | 'flower';
   it: Translation;
   en: Translation;
   links?: { label: string; url: string }[];
@@ -15,8 +13,6 @@ export const projects: {
   {
     id: 'commercial',
     tags: ['Angular', 'TypeScript', 'PrimeNG', 'Angular Material'],
-    color: 'lime',
-    icon: 'grid',
     it: {
       title: 'Gestionale commerciale',
       intro: 'Dal confronto con gli utenti a interfacce più veloci per gestire clienti, articoli e ordini.',
@@ -33,8 +29,6 @@ export const projects: {
   {
     id: 'mobile',
     tags: ['Ionic', 'Angular', 'Bluetooth', 'Android Studio', 'Xcode'],
-    color: 'pink',
-    icon: 'bolt',
     it: {
       title: 'App mobile con Bluetooth',
       intro: 'Un frontend Ionic riscritto da zero, con un’interfaccia familiare e integrazioni aggiornate.',
@@ -51,8 +45,6 @@ export const projects: {
   {
     id: 'configurator',
     tags: ['Angular', 'Nebular', 'Bootstrap', 'TypeScript'],
-    color: 'blue',
-    icon: 'flower',
     it: {
       title: 'Portale con configuratore',
       intro: 'Un percorso guidato dalla configurazione all’anteprima e alle istruzioni da stampare.',
@@ -69,7 +61,6 @@ export const projects: {
   {
     id: 'hr',
     tags: ['Angular', 'PrimeNG', 'TypeScript'],
-    color: 'peach',
     it: {
       title: 'Portale HR',
       intro: 'Richieste di ferie, permessi e straordinari in un’unica interfaccia.',
@@ -86,7 +77,6 @@ export const projects: {
   {
     id: 'monfarm',
     tags: ['Astro', 'Vercel', 'Resend', 'DNS'],
-    color: 'lime',
     it: {
       title: 'MonFarm Experience',
       intro: 'Il sito che ho realizzato per aiutare un’amica a portare online il suo progetto.',
@@ -104,7 +94,6 @@ export const projects: {
   {
     id: 'portfolio',
     tags: ['Astro', 'TypeScript', 'CSS', 'GitHub', 'Vercel'],
-    color: 'blue',
     it: {
       title: 'Portfolio professionale',
       intro: 'Un sito bilingue per esplorare i miei progetti e il mio percorso nel supporto IT.',
