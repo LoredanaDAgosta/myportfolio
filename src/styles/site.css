@@ -38,7 +38,10 @@ summary::-webkit-details-marker { display: none }
 .languages div { position: absolute; top: 110%; right: 0; width: 10rem; padding: .35rem; background: var(--panel); border: 1px solid #444; border-radius: .65rem; box-shadow: 0 14px 32px #0007 }
 .languages a { display: block; padding: .65rem 1rem }
 .languages a:hover { background: #ffffff09 }
-.languages [aria-current]::after { content: '✓'; float: right }
+.languages [aria-current]::after {
+  content: ''; float: right; width: .45rem; height: .85rem; margin-top: .2rem;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
 
 .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: clamp(3rem,5vw,5rem); gap: 2% }
 .role, .art span, small, h2::before { font: 500 .78rem/1.5 monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--accent) }
@@ -49,14 +52,25 @@ h1 { font-size: clamp(3rem,9.3vw,8rem); line-height: .89; letter-spacing: -.052e
 .intro, .lead { font-size: clamp(1rem,1.35vw,1.18rem); color: var(--muted); margin-block: 1.8rem; max-width: 46ch }
 .button { display: inline-flex; gap: 1.6rem; padding: .9rem 1.35rem; border-radius: .48rem; background: var(--accent); color: #141414; font-weight: 700 }
 .button:hover { background: #ffab84; color: #111 }
-.arrow::after { content: '↗'; font: 1.4rem/1 Arial,sans-serif }
-.arrow-down::after { content: '↓' }
+.arrow {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M6 5h13v13' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E");
+  display: inline-block; flex: none; width: 1.25rem; height: 1.25rem;
+  vertical-align: middle; background-color: currentColor;
+  -webkit-mask: var(--shape) center / contain no-repeat;
+  mask: var(--shape) center / contain no-repeat;
+}
+.arrow-down { transform: rotate(135deg) }
 .art {
   position: relative;
   background: radial-gradient(ellipse,#cc522319,transparent 71%),
     radial-gradient(#ffffff25 1px,transparent 1px) center / 21px 21px;
 }
-.art::before, .art::after { content: '+'; position: absolute; color: #999; font: 1.3rem monospace }
+.art::before, .art::after, .archive summary::after {
+  content: ''; flex: none; width: 1.2rem; height: 1.2rem;
+  --bar: linear-gradient(currentColor, currentColor);
+  background: var(--bar) center / 100% 2px no-repeat, var(--bar) center / 2px 100% no-repeat;
+}
+.art::before, .art::after { position: absolute; color: #999; width: .8rem; height: .8rem }
 .art::after { right: 0; bottom: 0 }
 .art canvas { width: 100%; height: auto; display: block }
 .art span { position: absolute; left: 0; bottom: -0.65rem; color: #a7a7a9; font-size: .65rem; background: var(--bg) }
@@ -83,11 +97,16 @@ article p,.case-content p,.filter p,footer p { color: var(--muted) }
 .filter,.tags,.links { flex-wrap: wrap }
 .filter { margin-bottom: 2rem }
 .filter p { margin-left: auto }
-select { font: inherit; padding: .65rem; border: 1px solid #686868; border-radius: .4rem; background: var(--panel); max-width: 100% }
+select {
+  -webkit-appearance: none; appearance: none; font: inherit; color: var(--ink);
+  padding: .65rem 2.5rem .65rem .65rem; border: 1px solid #686868; border-radius: .4rem;
+  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23f6f3ef' stroke-width='1.5'/%3E%3C/svg%3E") right .85rem center / 1rem no-repeat;
+  max-width: 100%;
+}
 .archive details { border-top: 1px solid var(--line) }
 .archive summary { justify-content: space-between; font: 500 clamp(1.25rem,2.1vw,1.9rem) var(--display); letter-spacing: -.025em; padding-block: 1.35rem }
-.archive summary::after { content: '+'; color: var(--accent) }
-.archive details[open] summary::after { content: '−' }
+.archive summary::after { color: var(--accent) }
+.archive details[open] summary::after { background-size: 100% 2px, 0 0 }
 .case-content { max-width: 74ch; padding-bottom: 2rem }
 .case-content h3,.tags,.links { margin-top: 1.5rem }
 ul { padding: 0; list-style: none }
