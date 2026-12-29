@@ -22,6 +22,13 @@ const text = it ? {
   ],
   archive: 'Tutti i progetti', filter: 'Filtra per competenza', all: 'Tutte le competenze',
   count: 'Progetti visibili', details: 'Leggi il caso', work: 'Il mio contributo', outcome: 'Risultato',
+  ai: 'AI generativa',
+  learning: 'Dal 2025 studio l’intelligenza artificiale da autodidatta. Parto da problemi che incontro nei miei progetti personali, consulto la documentazione ufficiale e metto alla prova le soluzioni che trovo.',
+  practice: [
+    ['Prompt e automazione', 'Con ChatGPT preparo istruzioni riutilizzabili per attività ricorrenti, come organizzare e confrontare dati. Specifico fonti, vincoli e formato del risultato.'],
+    ['Sviluppo con Codex', 'Decido quali modifiche affidare agli agenti AI e quali parti del codice preservare. Rivedo le modifiche, controllo la build e provo l’interfaccia nel browser.'],
+    ['Diagnosi e verifica', 'Uso l’AI per formulare ipotesi a partire da un errore. Verifico le possibili cause una alla volta e controllo quali dati condivido e quali permessi concedo.'],
+  ],
   skills: 'Competenze', skillGroups: [
     ['Sviluppo', 'Angular, TypeScript, JavaScript, HTML, SCSS, Ionic, PrimeNG, Angular Material, Nebular, Bootstrap'],
     ['Strumenti e pubblicazione', 'Git, GitLab, Docker, Astro, Vercel, DNS, Resend, Android Studio, Xcode'],
@@ -41,6 +48,13 @@ const text = it ? {
   ],
   archive: 'All projects', filter: 'Filter by skill', all: 'All skills',
   count: 'Projects shown', details: 'Read the case study', work: 'My contribution', outcome: 'Outcome',
+  ai: 'Generative AI',
+  learning: 'I’ve been studying AI independently since 2025. I start with problems I encounter in my personal projects, consult official documentation and test the solutions I find.',
+  practice: [
+    ['Prompts and automation', 'I use ChatGPT to write reusable instructions for recurring tasks like organising and comparing data. I specify the sources, constraints and output format.'],
+    ['Development with Codex', 'I decide which changes to delegate to AI agents and which parts of the code to preserve. I review changes, check the build and test the interface in the browser.'],
+    ['Troubleshooting and verification', 'I use AI to identify possible causes of an error and test them one at a time. I check what data I share and which permissions I grant.'],
+  ],
   skills: 'Skills', skillGroups: [
     ['Development', 'Angular, TypeScript, JavaScript, HTML, SCSS, Ionic, PrimeNG, Angular Material, Nebular, Bootstrap'],
     ['Tooling and deployment', 'Git, GitLab, Docker, Astro, Vercel, DNS, Resend, Android Studio, Xcode'],
@@ -89,6 +103,7 @@ const languages = [
       <nav aria-label={text.nav}>
         <a href="#projects">{text.projects}</a>
         <a href="#support">{text.support}</a>
+        <a href="#ai" aria-label={text.ai}><span class="ai-label">{text.ai}</span><span class="ai-short">AI</span></a>
         <a href="#contact">{text.contact}</a>
       </nav>
       <details class="languages">
@@ -156,6 +171,19 @@ const languages = [
         </div>
       </section>
 
+      <section class="frame section" id="ai">
+        <h2>{text.ai}</h2>
+        <p class="lead">{text.learning}</p>
+        <div class="support-grid">
+          {text.practice.map(([title, body]) => <article><h3>{title}</h3><p>{body}</p></article>)}
+        </div>
+        <ul class="links">
+          {projects.filter(project => project.tags.includes('AI')).map(project => (
+            <li><a href={'#' + project.id} data-case-link>{project[language].title} <span class="arrow" aria-hidden="true"></span></a></li>
+          ))}
+        </ul>
+      </section>
+
       <section class="frame section" id="archive">
         <h2>{text.archive}</h2>
         <div id="filter-controls" class="filter" hidden>
@@ -186,6 +214,12 @@ const languages = [
         <h2>{text.skills}</h2>
         <div class="support-grid">
           {text.skillGroups.map(([title, body]) => <article><h3>{title}</h3><p>{body}</p></article>)}
+          <article>
+            <h3><a href="#ai">{text.ai} <span class="arrow" aria-hidden="true"></span></a></h3>
+            <p>{it
+              ? 'ChatGPT e Codex, scrittura di prompt, gestione del contesto, supervisione di agenti AI, debugging assistito e verifica del codice generato.'
+              : 'ChatGPT and Codex, prompt writing, context management, AI agent supervision, assisted debugging and review of AI-generated code.'}</p>
+          </article>
         </div>
       </section>
     </main>
